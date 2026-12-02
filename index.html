@@ -12,7 +12,7 @@ h1{margin:0;font-size:20px;letter-spacing:-.2px}h1 b{color:var(--ac)}.sub{color:
 nav{display:flex;gap:4px;background:var(--sf);border:1px solid var(--ln);padding:4px;border-radius:12px}
 nav button,.seg button{border:0;background:none;color:var(--mu);font:inherit;font-weight:600;padding:7px 14px;border-radius:9px;cursor:pointer}
 nav button.on,.seg button.on{background:var(--ink);color:var(--bg)}
-#top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bg);margin:0 -20px 12px;padding:6px 20px;box-shadow:0 6px 10px -8px rgba(20,30,70,.3)}@media(max-width:700px){#top{position:static}}
+#top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bg);margin:0 -20px 12px;padding:6px 20px;box-shadow:0 6px 10px -8px rgba(20,30,70,.3)}@media(max-width:700px){#top{position:relative}}
 .tr{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-bottom:6px}.tr .sp{margin-left:auto}.tr nav button{padding:5px 12px}.tr #rs{padding:4px 10px;font-size:12.5px}
 .fb{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:6px 10px}
 .kh{font-size:11.5px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.6px;margin:2px 2px 8px}.fb{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:10px 12px;margin-bottom:8px}
@@ -50,6 +50,17 @@ details{color:var(--mu);font-size:12.5px;margin-top:6px}details summary{cursor:p
 .chip{background:color-mix(in srgb,var(--ac) 12%,transparent);color:var(--ac);font-weight:600;border-radius:20px;padding:3px 13px;font-size:13px}.sb{font-size:12px;color:var(--mu)}
 body[data-cm=mom] .ch.bm,body[data-cm=yoy] .ch.by{box-shadow:0 0 0 1.5px currentColor inset;font-weight:700}body[data-cm=mom] .ch.by,body[data-cm=yoy] .ch.bm{opacity:.55}
 .c,.k{contain:layout style}#top{transform:translateZ(0)}
+/* thanh cố định gọn + bảng bộ lọc mở khi cần */
+.tr{margin-bottom:0;gap:6px 10px}
+.tp{display:flex;gap:6px}.tp select{width:auto;padding:4px 8px}
+.tr .sp{margin-left:auto;min-width:0;display:flex}
+#scp{max-width:min(34vw,420px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block}
+#ft{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font:inherit;font-weight:600;padding:5px 12px;border-radius:9px;cursor:pointer}
+#ft.on{border-color:var(--ac);color:var(--ac)}#top.open #ft{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#fc{display:none;background:var(--ac);color:var(--bg);border-radius:10px;font-size:11px;min-width:18px;height:18px;line-height:18px;text-align:center;padding:0 5px}
+#top .fb{display:none;position:absolute;left:20px;right:20px;top:calc(100% - 2px);margin:0;padding:12px 14px;box-shadow:0 18px 34px rgba(10,20,60,.28)}
+#top.open .fb{display:flex}
+.f.row{flex:1 0 100%;display:flex;gap:10px;align-items:center;min-width:0}
 
 #lg{position:fixed;inset:0;z-index:100;background:#eaeaf7;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
 .lc{background:#fff;border-radius:14px;box-shadow:0 6px 28px rgba(60,60,140,.14);width:100%;max-width:560px;padding:44px 56px 48px;text-align:center}
@@ -66,12 +77,13 @@ body[data-cm=mom] .ch.bm,body[data-cm=yoy] .ch.by{box-shadow:0 0 0 1.5px current
 <header><div><h1><b>Affina</b> · Dashboard Doanh thu &amp; Hợp đồng</h1><div class="sub" id="up"></div></div></header>
 <div id="top"><div class="tr"><nav id="nv"><button class="on" data-t="ov">Tổng quan</button><button data-t="pr">Production</button><button data-t="mp">Đội ngũ (MAPA)</button><button data-t="rn">Tái tục</button></nav>
 <span class="sub">So sánh:</span><div class="seg" id="cp" style="background:var(--sf);border:1px solid var(--ln)"><button class="on" data-c="yoy">YoY</button><button data-c="mom">MoM</button></div>
-<span class="sub" style="margin-left:8px"><b>Phạm vi:</b></span><span id="scp" class="chip"></span><button id="rs">Đặt lại</button>
-<span class="sub sp">Đếm HĐ</span><div class="seg" id="cn"><button class="on" data-c="1">Theo dòng dữ liệu</button><button data-c="0">Gộp theo người được BH</button></div></div>
+<div class="tp"><select id="yr" aria-label="Năm"></select><select id="mo" aria-label="Tháng"></select></div>
+<div class="sp"><span id="scp" class="chip"></span></div>
+<button id="ft" type="button" aria-expanded="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>Bộ lọc<b id="fc"></b></button><button id="rs" style="display:none">Đặt lại</button></div>
 <div class="fb" id="fb">
-<div class="f" style="flex:0 1 215px"><label>Thời gian báo cáo</label><div style="display:flex;gap:6px"><select id="yr"></select><select id="mo"></select></div></div><div class="f sep"></div>
-<div class="f ms" id="m-st"><label>Trạng thái HĐ</label></div><div class="f ms" id="m-ch"><label>Kênh bán</label></div><div class="f ms" id="m-q3"><label>Cấp 1 · VCD/SBDD</label></div><div class="f ms" id="m-q2"><label>Cấp 2 · BDD</label></div><div class="f ms" id="m-q1"><label>Cấp 3 · BDM</label></div><div class="f sep"></div>
-<div class="f ms" id="m-lb"><label>Nhóm sản phẩm</label></div><div class="f ms" id="m-sp"><label>Tên sản phẩm</label></div></div></div>
+<div class="f ms" id="m-st"><label>Trạng thái HĐ</label></div><div class="f ms" id="m-ch"><label>Kênh bán</label></div><div class="f ms" id="m-q3"><label>Cấp 1 · VCD/SBDD</label></div><div class="f ms" id="m-q2"><label>Cấp 2 · BDD</label></div><div class="f ms" id="m-q1"><label>Cấp 3 · BDM</label></div>
+<div class="f ms" id="m-lb"><label>Nhóm sản phẩm</label></div><div class="f ms" id="m-sp"><label>Tên sản phẩm</label></div>
+</div></div>
 
 <section class="tab on" id="ov"><div class="kh">Doanh thu &amp; hợp đồng</div><div class="kpis" id="kp"></div><div class="kh">Đội ngũ (MAPA)</div><div class="kpis" id="kp2"></div>
 <div class="g2"><div class="c"><h3>Nhận định nhanh</h3><div class="d">Tự động tổng hợp theo đúng bộ lọc đang chọn</div><ul class="ins" id="in"></ul></div>
@@ -103,7 +115,7 @@ body[data-cm=mom] .ch.bm,body[data-cm=yoy] .ch.by{box-shadow:0 0 0 1.5px current
 <details class="c"><summary>Định nghĩa &amp; quy tắc tính</summary><ul>
 <li>Đã loại toàn bộ đơn “chưa thanh toán (bỏ dở)” và tài khoản test. Trạng thái HĐ gồm Đã cấp và Chờ cấp (đã thanh toán, chưa cấp); mặc định xem tổng cả hai, có thể lọc riêng từng trạng thái.</li>
 <li>Bộ lọc: chọn năm rồi tháng. Danh sách kênh, quản lý, sản phẩm chỉ hiện mục có HĐ trong năm đã chọn, số bên cạnh là số HĐ; chọn cấp trên thì cấp dưới tự thu hẹp theo. Nút MoM/YoY góc phải đổi kỳ so sánh nhấn mạnh trong thẻ KPI, biểu đồ xu hướng, nhận định và bảng đóng góp.</li><li>Mốc thời gian: ngày thanh toán (đơn chờ cấp: ngày nộp). Các so sánh MTD/YTD lấy cùng số ngày với kỳ báo cáo.</li>
-<li>Số HĐ: mặc định đếm theo dòng dữ liệu (khớp báo cáo cũ); có thể chuyển sang “Gộp theo người được BH” (1 người trên 1 số hợp đồng trong tháng, phí cộng lại). Case size = phí ÷ số HĐ. Đã loại các dòng có phí ≤ 0.</li>
+<li>Số HĐ: đếm gộp theo người được BH (1 người trên 1 số hợp đồng trong tháng, các dòng quyền lợi trùng được gộp, phí cộng lại). Case size = phí ÷ số HĐ. Đã loại các dòng có phí ≤ 0.</li>
 <li>Online = đơn trong App; Offline = đơn ngoài App và SME. VCD/SBDD, BDD, BDM là quản lý tại thời điểm bán (đơn cấp tay: cây hiện tại).</li>
 <li>Inforce = đại lý không bị khóa/nghỉ/xóa/từ chối và đã được tuyển tới kỳ đó. Active = có ≥1 đơn trong tháng. Thâm niên: M1 là tháng tạo mã, M4+ từ tháng thứ 4. Bộ lọc sản phẩm chỉ tác động lên production; số người theo bộ lọc kênh và quản lý.</li>
 <li>Tái tục: gộp theo hợp đồng + người được BH, tính theo tháng hết hạn; bỏ qua tháng chưa tới hạn.</li>
@@ -113,7 +125,7 @@ body[data-cm=mom] .ch.bm,body[data-cm=yoy] .ch.by{box-shadow:0 0 0 1.5px current
 function boot(D){const dic=D.dic,R=D.R,N=D.N,A=D.A,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const fm=n=>{const a=Math.abs(n);return a>=1e9?(n/1e9).toLocaleString('vi-VN',{maximumFractionDigits:2})+' tỷ':a>=1e6?(n/1e6).toLocaleString('vi-VN',{maximumFractionDigits:1})+' tr':a>=1e3?Math.round(n/1e3).toLocaleString('vi-VN')+' k':Math.round(n).toLocaleString('vi-VN')},I=n=>Math.round(n).toLocaleString('vi-VN'),P=n=>n.toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1})+'%',lab=y=>'T'+(y%12+1)+'/'+Math.floor(y/12);
 const AY=+D.asof.slice(0,4)*12+ +D.asof.slice(5,7)-1,AD=+D.asof.slice(8);let focus=AY,cut=AD,FR,FN,FA,LM,LY,J;
-let CNT=1,FV=0,FVC=-1;const cw=r=>CNT?r[14]:1;
+let CNT=0,FV=0,FVC=-1;const cw=r=>CNT?r[14]:1;
 const F={st:new Set,ch:new Set,q3:new Set,q2:new Set,q1:new Set,lb:new Set,sp:new Set},K=Object.keys(F),IX={st:10,ch:0,lb:1,sp:2,q3:3,q2:4,q1:5},UP={st:[],ch:['st'],q3:['st','ch'],q2:['st','ch','q3'],q1:['st','ch','q3','q2'],lb:['st'],sp:['st','lb']},NMS={st:'Trạng thái',ch:'Kênh',q3:'VCD/SBDD',q2:'BDD',q1:'BDM',lb:'Nhóm SP',sp:'Sản phẩm'};
 dic.st=['Đã cấp','Chờ cấp (đã thanh toán)'];
 // Mục KHÔNG phải tên sản phẩm: chưa gán/chưa xác định và mã gói B1, B4, B5, B7… (đổi quy tắc tại đây)
@@ -139,13 +151,15 @@ function build(k){const el=$('#m-'+k),O=opts(k);let p=document.createElement('di
  O.forEach(o=>o.ids?row(o.t,'g',o.ids.every(v=>F[k].has(v)),on=>o.ids.forEach(v=>on?F[k].add(v):F[k].delete(v)),o.w):row(o.t,o.c?'cd':k=='ch'?'g':'',F[k].has(o.v),on=>on?F[k].add(o.v):F[k].delete(o.v),o.w));
  el.append(p)}
 const prune=j=>{const v=new Set(opts(j).flatMap(o=>o.ids?[]:[o.v]));[...F[j]].forEach(x=>{if(!v.has(x))F[j].delete(x)})};
-function scope(){const p=K.filter(k=>F[k].size).map(k=>NMS[k]+': '+(F[k].size==1?dic[k][[...F[k]][0]]:F[k].size+' mục'));$('#scp').textContent=p.length?p.join(' · '):'Toàn công ty'}
+function scope(){const p=K.filter(k=>F[k].size).map(k=>NMS[k]+': '+(F[k].size==1?dic[k][[...F[k]][0]]:F[k].size+' mục'));const t=p.length?p.join(' · '):'Toàn công ty',n=p.length;$('#scp').textContent=t;$('#scp').title=t;$('#fc').textContent=n;$('#fc').style.display=n?'inline-block':'none';$('#ft').classList.toggle('on',n>0);$('#rs').style.display=n?'':'none'}
 function all(){FV++;K.forEach(prune);K.forEach(pan);K.forEach(label);scope();render()}
 function chg(k){const i=K.indexOf(k);K.slice(i+1).forEach(j=>{prune(j);pan(j)});FV++;K.forEach(label);sync(k);scope();sched()}
 function sync(k){const p=$('#m-'+k+' .pan');if(!p)return;const O=opts(k);p.querySelectorAll('input[type=checkbox]').forEach((c,j)=>{if(!j)c.checked=!F[k].size;else{const o=O[j-1];if(o)c.checked=o.ids?o.ids.every(v=>F[k].has(v)):F[k].has(o.v)}})}
 K.forEach(k=>{const el=$('#m-'+k),b=document.createElement('button');b.type='button';b.onclick=e=>{e.stopPropagation();if(el.dataset.d){build(k);delete el.dataset.d}const p=el.querySelector('.pan'),o=p.classList.contains('open');$$('.pan.open').forEach(x=>x.classList.remove('open'));if(!o)p.classList.add('open')};el.append(b);pan(k);label(k)});
-document.addEventListener('click',e=>{if(!e.target.closest('.pan'))$$('.pan.open').forEach(p=>p.classList.remove('open'))});
-$$('#cn button').forEach(b=>b.onclick=()=>{$$('#cn button').forEach(x=>x.classList.remove('on'));b.classList.add('on');CNT=+b.dataset.c;all()});
+const topEl=$('#top'),fltBtn=$('#ft'),fltShut=()=>{topEl.classList.remove('open');fltBtn.setAttribute('aria-expanded',false)};
+fltBtn.onclick=e=>{e.stopPropagation();$$('.pan.open').forEach(p=>p.classList.remove('open'));fltBtn.setAttribute('aria-expanded',topEl.classList.toggle('open'))};
+document.addEventListener('click',e=>{if(!e.target.closest('.pan'))$$('.pan.open').forEach(p=>p.classList.remove('open'));if(topEl.classList.contains('open')&&!e.composedPath().includes(topEl))fltShut()});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'){$$('.pan.open').forEach(p=>p.classList.remove('open'));fltShut()}});
 $('#rs').onclick=()=>{K.forEach(k=>F[k].clear());all()};
 $('#yr').innerHTML=[...new Set(months.map(m=>Math.floor(m/12)))].sort((a,b)=>b-a).map(y=>`<option>${y}</option>`).join('');
 function mos(){const y=Math.floor(focus/12);$('#yr').value=y;$('#mo').innerHTML=months.filter(m=>Math.floor(m/12)==y).map(m=>`<option value="${m}">Tháng ${m%12+1}</option>`).join('');$('#mo').value=focus}
