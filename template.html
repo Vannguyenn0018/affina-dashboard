@@ -116,6 +116,9 @@ const AY=+D.asof.slice(0,4)*12+ +D.asof.slice(5,7)-1,AD=+D.asof.slice(8);let foc
 let CNT=0,FV=0,FVC=-1;const cw=r=>CNT?r[14]:1;
 const F={st:new Set,ch:new Set,q3:new Set,q2:new Set,q1:new Set,lb:new Set,sp:new Set},K=Object.keys(F),IX={st:10,ch:0,lb:1,sp:2,q3:3,q2:4,q1:5},UP={st:[],ch:['st'],q3:['st','ch'],q2:['st','ch','q3'],q1:['st','ch','q3','q2'],lb:['st'],sp:['st','lb']},NMS={st:'Trạng thái',ch:'Kênh',q3:'VCD/SBDD',q2:'BDD',q1:'BDM',lb:'Nhóm SP',sp:'Sản phẩm'};
 dic.st=['Đã cấp','Chờ cấp (đã thanh toán)'];
+// Gắn chức danh vào nhãn bộ lọc Cấp 1/2/3: 'Tên (Chức danh)' (bảng tên->chức danh lấy từ Excel phân cấp, nạp lúc build)
+const TT=/*TITLES*/{};const cn=v=>String(v).replace(/\s+/g,' ').trim().split(' ').map(w=>w.charAt(0).toUpperCase()+w.slice(1).toLowerCase()).join(' ');
+for(const q of['q3','q2','q1'])dic[q]=dic[q].map(v=>{if(/\)\s*$/.test(v)||/Chưa|Ban điều hành/.test(v))return v;const c=TT[cn(v)];return c?v+' ('+c+')':v});
 // Mục KHÔNG phải tên sản phẩm: chưa gán/chưa xác định và mã gói B1, B4, B5, B7… (đổi quy tắc tại đây)
 const SPX=t=>/^\(Chưa/i.test(t||'')||/^(gói\s*)?B\s?\d{1,2}(\s*[,\/&+\-–]\s*(gói\s*)?B?\s?\d{1,2})*$/i.test((t||'').trim()),spBad=dic.sp.map(SPX);
 function hideSp(m){const o={n:[],p:0};for(const [k,v] of [...m])if(SPX(k)){o.n.push(k);o.p+=v[0][0];m.delete(k)}return o}
